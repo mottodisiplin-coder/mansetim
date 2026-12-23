@@ -1,0 +1,1 @@
+<resources><style name="Tema" parent="android:Theme.Material.NoActionBar"><item name="android:statusBarColor">#C8102E</item><item name="android:navigationBarColor">#C8102E</item><item name="android:windowLightStatusBar">false</item><item name="android:windowBackground">@color/kirmizi</item></style></resources>

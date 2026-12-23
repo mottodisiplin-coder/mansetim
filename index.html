@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manşetim</title>
+<meta name="claude:search" content="Türkçe günlük haber sitesi: Türkiye, Almanya ve dünyadan başlıklar, en üstte sağa sola kaydırılan resimli manşetler ve sayfadan ayrılmadan okunan haber metinleri. "Sana özel" bölümü okunan haberlere göre sıralanır. Bölüme ve güne göre süzülür, başlıklarda arama yapılır. Gazete görünümünde, son güncelleme saatini gösterir. A daily news site, online newspaper, news reader in Turkish.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#141414,#f3f1ee);--soft:light-dark(#5a5754,#b0aca6);--line:light-dark(#dcd8d3,#383633);--top:#c8102e;--turkiye:light-dark(#c8102e,#ff7384);--almanya:light-dark(#7a5b00,#f2c230);--dunya:light-dark(#0b5394,#7dbdf2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--top);color:#fff}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:14px 0}
+header a{color:#fff;text-decoration:none}
+.name{font-size:30px;font-weight:800;line-height:1.1}
+#stamp{margin:0 0 0 auto;font-size:14px}
+nav{flex-basis:100%;display:flex;overflow-x:auto;gap:22px}
+nav a{flex:none;padding:11px 0;font-weight:500;border-bottom:4px solid transparent;min-height:44px}
+nav a[aria-current]{border-color:#fff;font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:12px;padding-block:18px}
+.tools label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+input,select{font:16px Archivo,Arial,sans-serif;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.tools .find{flex:1 1 220px}input{width:100%}
+:focus-visible{outline:3px solid var(--dunya);outline-offset:2px}
+img{display:block;width:100%;object-fit:cover;background:var(--line)}
+.card{color:inherit;text-decoration:none;display:block}
+.card:hover h2,.card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+.show{position:relative;margin-top:20px}
+.strip{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}.strip::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(78%,900px);scroll-snap-align:start;position:relative;aspect-ratio:16/9;color:#fff;text-decoration:none;background:#141414;overflow:hidden}
+.slide img{height:100%}.slide div{position:absolute;inset:auto 0 0;padding:90px 28px 24px;background:linear-gradient(transparent,rgb(0 0 0/.62) 45%,rgb(0 0 0/.88))}
+.slide h2{font-size:clamp(25px,3.3vw,42px);font-weight:800;margin-top:8px}.slide:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.slide b{font-size:14px;font-weight:700;padding:4px 9px;background:#fff;color:#141414}.slide:focus-visible{outline-offset:-4px;outline-color:#fff}
+.ctl{display:flex;align-items:center;gap:10px;padding-block:12px 26px;font-size:14px;color:var(--soft)}.ctl span{margin-right:auto}
+.ctl button{font:700 22px/1 Archivo,Arial,sans-serif;width:48px;height:44px;border:0;border-radius:4px;background:var(--top);color:#fff;cursor:pointer}.ctl button:disabled{background:var(--line);color:var(--soft);cursor:default}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px}.chips button,.act button{font:500 16px Archivo,Arial,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true],.act button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.taste{padding-block:22px 10px}.taste h1{font-size:clamp(28px,4vw,42px);font-weight:800}.taste p{margin:10px 0 0;max-width:65ch}.act{display:flex;flex-wrap:wrap;gap:8px;margin-block:26px}
+.why{display:block;font-size:14px;color:var(--soft);margin-top:6px}.link{font:700 16px Archivo,Arial,sans-serif;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer}
+#fresh{position:fixed;z-index:5;left:50%;bottom:24px;transform:translateX(-50%);font:700 16px Archivo,Arial,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:24px;background:var(--top);color:#fff;box-shadow:0 4px 18px rgb(0 0 0/.35);cursor:pointer}
+@media(prefers-reduced-motion:reduce){.strip{scroll-behavior:auto}}
+.sum{font:17px/1.5 'Source Serif 4',Georgia,serif;margin:0}
+.meta{font-size:14px;color:var(--soft)}.meta b{font-weight:700}
+.turkiye b{color:var(--turkiye)}.almanya b{color:var(--almanya)}.dunya b{color:var(--dunya)}
+section.s{border-top:3px solid var(--ink);padding-block:14px 40px}
+section.s>h2{font-size:28px;font-weight:800;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:30px 24px}
+.grid img,.nopic{aspect-ratio:3/2;margin-bottom:10px}.nopic{display:flex;align-items:end;padding:14px 16px;font-size:34px;line-height:1;color:var(--bg)}.nopic b{color:inherit;font-weight:800}.nopic.turkiye{background:var(--turkiye)}.nopic.almanya{background:var(--almanya)}.nopic.dunya{background:var(--dunya)}.grid h3{font-size:20px;font-weight:700;margin-block:4px 6px}
+.grid .sum{font-size:16px}
+article{max-width:760px;margin:auto;padding-block:20px 48px}
+article h1{font-size:clamp(32px,5vw,50px);font-weight:800;margin-block:10px 14px}
+article .in{font:600 20px/1.45 'Source Serif 4',Georgia,serif;margin:0 0 22px}
+article p{font:19px/1.65 'Source Serif 4',Georgia,serif;margin:0 0 1.1em}
+figure{margin:0 0 24px}figure img{max-height:520px}figcaption{font-size:13px;color:var(--soft);padding-top:6px}
+.src{border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--soft)}
+a{color:inherit}.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+footer{background:light-dark(#141414,#000);color:#fff;font-size:14px}footer .w{padding-block:26px}footer p{margin:0;max-width:75ch}
+@media(max-width:680px){.slide{flex-basis:88%;aspect-ratio:4/5;max-height:440px}.slide div{padding:80px 16px 18px}#stamp{margin:0}article p{font-size:18px}}
+</style></head><body>
+<header><div class="w"><a class="name" href="#tumu">Manşetim</a><p id="stamp"></p>
+<nav aria-label="Bölümler"><a href="#tumu">Tümü</a><a href="#sana-ozel">Sana özel</a><a href="#turkiye">Türkiye</a><a href="#almanya">Almanya</a><a href="#dunya">Dünya</a></nav></div></header>
+<button id="fresh" hidden>Yeni haberler geldi, göster</button><main class="w" id="main"><p>Haberler yükleniyor…</p></main>
+<footer><div class="w"><p>Metinler, belirtilen haber kaynaklarından yapay zekâ ile Türkçe özetlenmiştir; hata içerebilir. Fotoğraflar arşivdendir ve haberdeki olayın kendisini göstermez; fotoğrafçı ve lisans, haberin içinde yazar.</p></div></footer>
+<script>
+{
+const at=n=>n.date+'T'+(n.time||'00:00');
+const S={turkiye:'Türkiye',almanya:'Almanya',dunya:'Dünya'},$=i=>document.getElementById(i),main=$('main'),B=window.VERI||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const web=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const day=d=>{const[y,m,g]=d.split('-').map(Number);return new Date(y,m-1,g).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'})};
+let all=[],cur='son',q='',sec='tumu',pos=0;
+const pic=(n,big)=>n.image?`<img src="${esc(B+n.image)}" alt="${esc(n.imageAlt)}"${big?'':' loading="lazy"'}>`:`<span class="nopic ${esc(n.section)}" aria-hidden="true"><b>${S[n.section]||''}</b></span>`;
+const meta=n=>`<span class="meta ${esc(n.section)}"><b>${S[n.section]||''}</b> · ${esc([...new Set((n.sources||[]).map(s=>s.name))].join(', '))}</span>`;
+const card=n=>`<a class="card" href="#${esc(n.id)}">${pic(n)}${meta(n)}<h3>${esc(n.title)}</h3><p class="sum">${esc(n.summary)}</p>${n.why?`<span class="why">${esc(n.why)}</span>`:''}</a>`;
+
+// ---- İlgiye göre öneri: her şey yalnızca bu cihazda hesaplanır ve saklanır ----
+const T={siyaset:'Siyaset',diplomasi:'Dış politika',savunma:'Savaş ve savunma',ekonomi:'Ekonomi',hukuk:'Adalet',teknoloji:'Teknoloji',saglik:'Sağlık',cevre:'Çevre ve hava',kultur:'Kültür ve sanat',spor:'Spor',yasam:'Yaşam'};
+const KEY='haber-ilgi',DAY=864e5;
+let P={t:{},g:{},s:{},pick:[],read:[],say:{},at:Date.now()};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)P={...P,...o}}catch{}
+{const k=.5**(Math.max(0,Date.now()-P.at)/DAY/14);for(const m of [P.t,P.g,P.s])for(const i in m){m[i]*=k;if(Math.abs(m[i])<.05)delete m[i]}P.at=Date.now()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
+const add=(m,k,w)=>{m[k]=Math.max(-30,Math.min(30,(m[k]||0)+w))};
+const learn=(n,w)=>{(n.topics||[]).forEach(t=>add(P.t,t,w));(n.tags||[]).forEach(g=>add(P.g,g,w*.8));add(P.s,n.section,w*.3);save()};
+const known=()=>P.pick.length>0||Object.values(P.t).some(v=>v>0);
+const sq=v=>v/(Math.abs(v)+4);
+const tw=t=>(P.t[t]||0)+(P.pick.includes(t)?6:0);
+const taste=n=>{
+  const t=(n.topics||[]).map(tw),g=(n.tags||[]).map(x=>P.g[x]||0);
+  const tv=t.length?sq(Math.min(...t)<0?Math.min(...t):Math.max(...t)):0,gv=g.length?sq(Math.min(...g)<-2?Math.min(...g):Math.max(...g)):0;
+  return tv*.55+gv*.35+sq(P.s[n.section]||0)*.1;
+};
+const like=(a,b)=>(a.tags||[]).filter(x=>(b.tags||[]).includes(x)).length*2+(a.topics||[]).filter(x=>(b.topics||[]).includes(x)).length+(a.section===b.section?.3:0);
+const reason=n=>{
+  const g=(n.tags||[]).filter(x=>(P.g[x]||0)>1).sort((a,b)=>P.g[b]-P.g[a])[0],t=(n.topics||[]).filter(x=>tw(x)>0).sort((a,b)=>tw(b)-tw(a))[0];
+  return g?`${g} haberlerini okuduğun için`:t&&T[t]?`${T[t]} ilgini çektiği için`:'';
+};
+// İlgi + yenilik + önem; aynı konu üst üste binmez, her altıncı haber ilgi alanının dışından önemli bir haberdir.
+const feed=()=>{
+  if(!all.length)return[];
+  const now=Date.parse(at(all[0])),base=n=>.5*.5**((now-Date.parse(at(n)))/36e5/18)+(n.headline?.15:0);
+  let c=all.filter(n=>!P.read.includes(n.id)).map(n=>({n,i:taste(n),b:base(n)}));const out=[];
+  while(c.length){
+    const last=out.slice(-3).map(x=>(x.topics||[])[0]),wide=out.length%6===5;
+    const v=x=>wide?x.b-(x.i>.1?1:0)-(x.i<-.2?1:0):x.i+x.b-.1*last.filter(t=>t===(x.n.topics||[])[0]).length;
+    const m=c.reduce((a,x)=>v(x)>v(a)?x:a);c=c.filter(x=>x!==m);
+    out.push({...m.n,why:wide?'Gündemin önemli haberlerinden':reason(m.n)});
+  }
+  return out;
+};
+const chips=()=>`<div class="chips" id="chips">${Object.keys(T).map(k=>`<button data-t="${k}" aria-pressed="${P.pick.includes(k)}">${T[k]}</button>`).join('')}</div>`;
+let shown=24;
+const mine=()=>{
+  const f=feed();
+  main.innerHTML=`<div class="taste"><h1>Sana özel</h1><p>${known()?'Haberler okuduklarına ve seçtiğin konulara göre sıralanıyor.':'Sevdiğin konuları seç. Okudukça sıralama sana göre değişecek.'} İlgi bilgilerin yalnızca bu cihazda durur.</p>${chips()}${known()||P.read.length?'<button class="link" id="reset">Öğrendiklerini sıfırla</button>':''}</div><div class="grid" id="mine">${f.slice(0,shown).map(card).join('')||'<p>Bütün haberleri okudun. Yenileri birazdan gelecek.</p>'}</div>${f.length>shown?'<button class="link" id="moreb">Daha fazla haber göster</button>':''}<p></p>`;
+  $('chips').onclick=e=>{const t=e.target.dataset.t;if(!t)return;P.pick=P.pick.includes(t)?P.pick.filter(x=>x!==t):[...P.pick,t];if(P.pick.includes(t)&&P.t[t]<0)delete P.t[t];save();mine();main.querySelector(`[data-t="${t}"]`).focus()};
+  if($('reset'))$('reset').onclick=()=>{P={t:{},g:{},s:{},pick:[],read:[],say:{},at:Date.now()};save();mine()};
+  if($('moreb'))$('moreb').onclick=()=>{shown+=24;mine()};
+};
+let timer=0;
+const track=n=>{
+  clearTimeout(timer);
+  if(!P.read.includes(n.id)){P.read=[n.id,...P.read].slice(0,600);learn(n,1);timer=setTimeout(()=>{if(!document.hidden&&location.hash==='#'+n.id)learn(n,2)},15000)}
+  main.querySelector('.act').onclick=e=>{
+    const d=e.target.dataset.v;if(d==='share')return window.Uygulama.paylas(n.title,n.summary+'\n\n'+((n.sources||[])[0]?.url||''));
+    if(!d)return;const old=P.say[n.id]||0,w=old===+d?0:+d;learn(n,(w-old)*5);if(w)P.say[n.id]=w;else delete P.say[n.id];save();
+    main.querySelectorAll('.act [data-v]').forEach(b=>{if(b.dataset.v!=='share')b.setAttribute('aria-pressed',+b.dataset.v===w)});
+  };
+};
+const slide=n=>`<a class="slide" href="#${esc(n.id)}"><img src="${esc(B+n.image)}" alt="${esc(n.imageAlt)}"><div><b>${S[n.section]||''}</b><h2>${esc(n.title)}</h2></div></a>`;
+const show=a=>{
+  const p=a.filter(n=>n.image);let t=p.filter(n=>n.headline).sort((x,y)=>x.headline-y.headline);
+  t=t.concat(p.filter(n=>!n.headline)).slice(0,Math.min(12,Math.max(8,t.length)));
+  return t.length?`<div class="show" role="region" aria-label="Manşetler"><div class="strip" id="strip" tabindex="0">${t.map(slide).join('')}</div><div class="ctl"><span id="count" aria-live="polite"></span><button id="prev" aria-label="Önceki manşet">←</button><button id="next" aria-label="Sonraki manşet">→</button></div></div>`:'';
+};
+const pick=()=>{
+  const last=all.length?Date.parse(at(all[0])):0;
+  return all.filter(n=>(cur==='son'?last-Date.parse(at(n))<864e5:n.date===cur)&&(sec==='tumu'||n.section===sec));
+};
+const list=()=>{
+  const t=q.toLocaleLowerCase('tr');
+  if(t){const a=all.filter(n=>(n.title+' '+n.summary+' '+(n.body||[]).join(' ')).toLocaleLowerCase('tr').includes(t));
+    return a.length?`<section class="s"><h2>${a.length} sonuç</h2><div class="grid">${a.map(card).join('')}</div></section>`:'<p>Aramanla eşleşen haber yok.</p>'}
+  const a=pick();if(!a.length)return '<p>Bu bölümde o güne ait haber yok.</p>';
+  const own=sec==='tumu'&&cur==='son'&&known()?`<section class="s"><h2>Sana özel</h2><div class="grid">${feed().slice(0,8).map(card).join('')}</div><a class="more" href="#sana-ozel">Sana özel bütün haberler</a></section>`:'';
+  return own+Object.keys(S).map(k=>{const b=a.filter(n=>n.section===k),c=sec==='tumu'?b.slice(0,12):b;return b.length?`<section class="s"><h2>${S[k]}</h2><div class="grid">${c.map(card).join('')}</div>${b.length>c.length?`<a class="more" href="#${k}">Tüm ${S[k]} haberleri (${b.length})</a>`:''}</section>`:''}).join('');
+};
+let left=0;
+const wire=()=>{
+  const s=$('strip');if(!s)return;const k=[...s.children];
+  const idx=()=>s.scrollLeft+s.clientWidth>=s.scrollWidth-4&&s.scrollLeft>4?k.length-1:k.reduce((m,e,i)=>Math.abs(e.offsetLeft-s.scrollLeft)<Math.abs(k[m].offsetLeft-s.scrollLeft)?i:m,0);
+  const mark=()=>{const i=idx();left=s.scrollLeft;$('count').textContent=`Manşet ${i+1} / ${k.length}`;$('prev').disabled=s.scrollLeft<5;$('next').disabled=i===k.length-1};
+  const move=d=>{const e=k[Math.max(0,Math.min(k.length-1,idx()+d))];s.scrollTo({left:e.offsetLeft})};
+  $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+  s.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();move(d)}};
+  s.onscroll=mark;s.scrollTo({left,behavior:'instant'});mark();
+};
+const draw=()=>{$('top').innerHTML=q?'':show(pick());$('list').innerHTML=list();wire()};
+const home=()=>{
+  const days=[...new Set(all.map(n=>n.date))].sort().reverse();
+  main.innerHTML=`<div id="top"></div><div class="tools"><label for="gun">Gün <select id="gun"><option value="son">Son haberler</option>${days.map(d=>`<option value="${esc(d)}">${esc(day(d))}</option>`).join('')}</select></label><input class="find" id="ara" type="search" placeholder="Haberlerde ara" aria-label="Haberlerde ara" value="${esc(q)}"></div><div id="list"></div>`;
+  $('gun').value=cur;draw();
+  $('gun').onchange=e=>{cur=e.target.value;q='';left=0;$('ara').value='';draw()};
+  $('ara').oninput=e=>{q=e.target.value.trim();draw()};
+};
+const read=n=>{
+  main.innerHTML=`<article><a class="back" href="#${sec}">← Haberlere dön</a><div>${meta(n)}<span class="meta"> · ${esc(day(n.date))}${n.time?', '+esc(n.time.replace(':','.')):''}</span></div><h1>${esc(n.title)}</h1><p class="in">${esc(n.summary)}</p>${n.image?`<figure>${pic(n,1)}<figcaption>${web(n.imageSource)?`<a href="${web(n.imageSource)}">${esc(n.imageCredit)}</a>`:esc(n.imageCredit)}</figcaption></figure>`:''}${(n.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}<div class="act"><button data-v="1" aria-pressed="${P.say[n.id]===1}">Bunun gibi daha çok</button><button data-v="-1" aria-pressed="${P.say[n.id]===-1}">Bunun gibi daha az</button>${window.Uygulama?'<button data-v="share">Paylaş</button>':''}</div><div class="src">Kaynak: ${(n.sources||[]).map(s=>web(s.url)?`<a href="${web(s.url)}">${esc(s.name)}</a>`:esc(s.name)).join(', ')}</div></article><section class="s"><h2>Bununla ilgili haberler</h2><div class="grid">${all.filter(x=>x!==n&&like(n,x)>=1).map(x=>({x,v:like(n,x)+(P.read.includes(x.id)?-1.5:0)})).sort((a,b)=>b.v-a.v).slice(0,8).map(o=>o.x).map(card).join('')}</div></section>`;
+};
+const go=()=>{
+  const h=location.hash.slice(1),n=all.find(x=>x.id===h);
+  if(n){if(!main.querySelector('article'))pos=scrollY;read(n);track(n);scrollTo(0,0)}
+  else{const was=main.querySelector('article');const o=sec;sec=S[h]||h==='sana-ozel'?h:'tumu';if(o!==sec)left=0;sec==='sana-ozel'?mine():home();scrollTo(0,was?pos:0)}
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(n?(sec==='sana-ozel'?sec:n.section):sec)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+};
+const put=d=>{all=d.sort((a,b)=>at(b).localeCompare(at(a)));$('stamp').textContent=all.length?'Son güncelleme: '+day(all[0].date)+(all[0].time?', '+all[0].time.replace(':','.'):''):''};
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const CK='haber-onbellek';
+const load=()=>!B?get('news.json'):get(B+'news.json').then(d=>{try{localStorage.setItem(CK,JSON.stringify(d))}catch{}return d}).catch(()=>{const c=localStorage.getItem(CK);return c?JSON.parse(c):get('news.json')});
+// Uzak fotoğraf açılmazsa uygulamanın içindekini dener, o da yoksa kırık resim göstermez.
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;if(B&&!i.dataset.y){i.dataset.y=1;i.src=i.src.slice(B.length)}else i.style.visibility='hidden'},true);
+let when=Date.now();
+load().then(d=>{put(d);addEventListener('hashchange',go);go()}).catch(()=>{main.innerHTML='<p>Haberler yüklenemedi. Bağlantını denetleyip tekrar dene.</p>'});
+// Uygulama yeniden öne geldiğinde ya da açık kaldığında yeni haberleri sessizce denetler.
+const check=()=>{if(!B||document.hidden||Date.now()-when<6e5)return;when=Date.now();get(B+'news.json').then(d=>{
+  const k=x=>x.map(n=>n.id+at(n)).sort().join();if(k(d)===k(all))return;
+  $('fresh').hidden=false;$('fresh').onclick=()=>{$('fresh').hidden=true;put(d);location.hash='tumu';left=0;go();scrollTo(0,0)};
+}).catch(()=>{})};
+addEventListener('visibilitychange',check);setInterval(check,3e5);
+}
+</script></body></html>

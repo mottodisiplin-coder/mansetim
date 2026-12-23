@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+def ayar = { k -> project.property(k).toString().trim() }
+def imza = new Properties()
+def imzaDosyasi = rootProject.file('imza.properties')
+if (imzaDosyasi.exists()) imzaDosyasi.withInputStream { imza.load(it) }
+android {
+    namespace 'app.haber'
+    compileSdk 36
+    buildFeatures { buildConfig true; resValues true }
+    defaultConfig {
+        applicationId ayar('uygulamaKimligi')
+        minSdk 26
+        targetSdk 36
+        versionCode ayar('surumKodu').toInteger()
+        versionName ayar('surumAdi')
+        resValue 'string', 'app_name', ayar('uygulamaAdi')
+        buildConfigField 'String', 'VERI', "\"${ayar('veriAdresi')}\""
+    }
+    signingConfigs { if (rootProject.file('deneme.keystore').exists()) debug { storeFile rootProject.file('deneme.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' }; if (imza) yayin { storeFile rootProject.file(imza.dosya); storePassword imza.sifre; keyAlias imza.ad; keyPassword imza.sifre } }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'kurallar.pro'; if (imza) signingConfig signingConfigs.yayin } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.14.0' }
